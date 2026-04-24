@@ -1,0 +1,41 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil - Stubborn{% endblock %}
+
+{% block body %}
+<section class="hero">
+    <div>
+        <span class="badge">Don't compromise on your look</span>
+        <h1>La boutique en ligne Stubborn.</h1>
+        <p>Stubborn est une marque de sweat-shirts pensée pour un style affirmé, des coupes simples et une identité visuelle forte. La sélection mise en avant rassemble les modèles emblématiques de la collection.</p>
+        <div class="actions">
+            <a class="button primary" href="{{ path('app_products') }}">Voir la boutique</a>
+            {% if not app.user %}
+                <a class="button ghost" href="{{ path('app_register') }}">Créer un compte</a>
+            {% endif %}
+        </div>
+    </div>
+    <div class="panel body">
+        <h2>Informations société</h2>
+        <p><strong>Stubborn</strong><br>Piccadilly Circus, London W1J 0DA, Royaume-Uni</p>
+        <p><strong>Contact</strong><br>stubborn@blabla.com</p>
+    </div>
+</section>
+
+<div style="height: 28px"></div>
+
+<section class="grid product-grid">
+    {% for product in featuredSweatshirts %}
+        <article>
+            <img src="{{ asset(product.imagePath) }}" alt="{{ product.name }}">
+            <div class="body">
+                <h3>{{ product.name }}</h3>
+                <p>{{ product.price }} €</p>
+                {% if app.user %}
+                    <a class="button primary" href="{{ path('app_product_show', {id: product.id}) }}">Voir</a>
+                {% endif %}
+            </div>
+        </article>
+    {% endfor %}
+</section>
+{% endblock %}

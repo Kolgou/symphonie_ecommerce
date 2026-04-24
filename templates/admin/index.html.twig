@@ -1,0 +1,51 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Admin - Stubborn{% endblock %}
+
+{% block body %}
+<section class="panel body">
+    <h1>Back-office</h1>
+    <h2>Ajouter un sweat-shirt</h2>
+    {{ form_start(form) }}
+        {{ form_row(form.name) }}
+        {{ form_row(form.price) }}
+        {{ form_row(form.imagePath) }}
+        {{ form_row(form.featured) }}
+        {{ form_row(form.stockBySize) }}
+        <button class="button primary" type="submit">Ajouter</button>
+    {{ form_end(form) }}
+</section>
+
+<div style="height: 20px"></div>
+
+<section class="panel body">
+    <h2>Produits existants</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Nom</th>
+                <th>Prix</th>
+                <th>Mis en avant</th>
+                <th>Stock</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for product in products %}
+                <tr>
+                    <td>{{ product.name }}</td>
+                    <td>{{ product.price }} €</td>
+                    <td>{{ product.featured ? 'Oui' : 'Non' }}</td>
+                    <td>XS {{ product.stockForSize('XS') }}, S {{ product.stockForSize('S') }}, M {{ product.stockForSize('M') }}, L {{ product.stockForSize('L') }}, XL {{ product.stockForSize('XL') }}</td>
+                    <td>
+                        <a class="button ghost" href="{{ path('app_admin_edit', {id: product.id}) }}">Modifier</a>
+                        <form method="post" action="{{ path('app_admin_delete', {id: product.id}) }}">
+                            <button class="button danger" type="submit">Supprimer</button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Vérification envoyée - Stubborn{% endblock %}
+
+{% block body %}
+<section class="panel body" style="max-width: 680px; margin: 0 auto;">
+    <h1>Vérifiez votre e-mail</h1>
+    <p>Un message de confirmation a été envoyé. Cliquez sur le lien reçu pour activer votre compte et revenir automatiquement à l'accueil.</p>
+    <a class="button primary" href="{{ path('app_home') }}">Retour accueil</a>
+</section>
+{% endblock %}

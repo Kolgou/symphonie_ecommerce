@@ -1,0 +1,30 @@
+<?php
+
+namespace App\Form;
+
+use App\Entity\Sweatshirt;
+use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
+use Symfony\Component\Form\Extension\Core\Type\IntegerType;
+use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Component\OptionsResolver\OptionsResolver;
+
+class AddToCartType extends AbstractType
+{
+    public function buildForm(FormBuilderInterface $builder, array $options): void
+    {
+        $builder
+            ->add('size', ChoiceType::class, [
+                'choices' => array_combine(Sweatshirt::SIZES, Sweatshirt::SIZES),
+            ])
+            ->add('quantity', IntegerType::class, [
+                'data' => 1,
+                'attr' => ['min' => 1],
+            ]);
+    }
+
+    public function configureOptions(OptionsResolver $resolver): void
+    {
+        $resolver->setDefaults([]);
+    }
+}

@@ -1,0 +1,1 @@
+{"version":1,"defects":[],"times":{"App\\Tests\\Unit\\CartServiceTest::testCartTotalsAndRemoval":0.028,"App\\Tests\\Unit\\StripePaymentServiceTest::testFakeCheckoutSessionIsReturnedInTestMode":0.017}}

@@ -1,0 +1,31 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Boutique - Stubborn{% endblock %}
+
+{% block body %}
+<section class="panel body">
+    <h1>Boutique</h1>
+    <div class="filters">
+        <a class="{{ selectedRange == 'all' ? 'active' : '' }}" href="{{ path('app_products') }}">Tous</a>
+        <a class="{{ selectedRange == '10-29' ? 'active' : '' }}" href="{{ path('app_products', {range: '10-29'}) }}">10 à 29 €</a>
+        <a class="{{ selectedRange == '29-35' ? 'active' : '' }}" href="{{ path('app_products', {range: '29-35'}) }}">29 à 35 €</a>
+        <a class="{{ selectedRange == '35-50' ? 'active' : '' }}" href="{{ path('app_products', {range: '35-50'}) }}">35 à 50 €</a>
+    </div>
+    <div class="grid product-grid">
+        {% for product in products %}
+            <article>
+                <img src="{{ asset(product.imagePath) }}" alt="{{ product.name }}">
+                <div class="body">
+                    <h3>{{ product.name }}</h3>
+                    <p>{{ product.price }} €</p>
+                    <div class="actions">
+                        <a class="button primary" href="{{ path('app_product_show', {id: product.id}) }}">Voir</a>
+                    </div>
+                </div>
+            </article>
+        {% else %}
+            <p>Aucun produit à afficher.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion - Stubborn{% endblock %}
+
+{% block body %}
+<section class="panel body" style="max-width: 560px; margin: 0 auto;">
+    <h1>Se connecter</h1>
+    {% if error %}
+        <p class="muted">{{ error.messageKey|trans(error.messageData, 'security') }}</p>
+    {% endif %}
+    <form method="post">
+        <div class="row">
+            <div>
+                <label for="username">E-mail</label>
+                <input type="email" id="username" name="_username" value="{{ last_username }}" required>
+            </div>
+            <div>
+                <label for="password">Mot de passe</label>
+                <input type="password" id="password" name="_password" required>
+            </div>
+        </div>
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+        <div class="actions">
+            <button class="button primary" type="submit">Se connecter</button>
+            <a class="button ghost" href="{{ path('app_home') }}">Retour accueil</a>
+            <a class="button ghost" href="{{ path('app_register') }}">Pas encore inscrit ?</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

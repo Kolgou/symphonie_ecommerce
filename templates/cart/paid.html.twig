@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Commande validée - Stubborn{% endblock %}
+
+{% block body %}
+<section class="panel body" style="max-width: 700px; margin: 0 auto;">
+    <h1>Paiement confirmé</h1>
+    <p>Votre commande #{{ order.id }} a bien été enregistrée et marquée comme payée en mode développement.</p>
+    <a class="button primary" href="{{ path('app_home') }}">Retour accueil</a>
+</section>
+{% endblock %}

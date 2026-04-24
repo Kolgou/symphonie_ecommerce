@@ -1,0 +1,24 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ product.name }} - Stubborn{% endblock %}
+
+{% block body %}
+<section class="hero">
+    <div class="product-visual">
+        <img src="{{ asset(product.imagePath) }}" alt="{{ product.name }}">
+    </div>
+    <div class="panel body">
+        <h1>{{ product.name }}</h1>
+        <p class="badge">{{ product.price }} €</p>
+        <p>Stock actuel: XS {{ product.stockForSize('XS') }}, S {{ product.stockForSize('S') }}, M {{ product.stockForSize('M') }}, L {{ product.stockForSize('L') }}, XL {{ product.stockForSize('XL') }}</p>
+        {{ form_start(form) }}
+            {{ form_row(form.size) }}
+            {{ form_row(form.quantity) }}
+            <div class="actions">
+                <button class="button primary" type="submit">Ajouter au panier</button>
+                <a class="button ghost" href="{{ path('app_products') }}">Retour boutique</a>
+            </div>
+        {{ form_end(form) }}
+    </div>
+</section>
+{% endblock %}

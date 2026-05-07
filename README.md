@@ -25,6 +25,7 @@ Boutique en ligne Symfony pour la marque de sweat-shirts Stubborn.
 4. Créer le schéma et charger les fixtures.
 
 ```bash
+(php bin/console doctrine:database:drop --force --if-exists)
 php bin/console doctrine:database:create
 php bin/console doctrine:schema:create
 php bin/console doctrine:fixtures:load

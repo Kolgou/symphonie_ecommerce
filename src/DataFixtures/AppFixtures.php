@@ -34,16 +34,16 @@ class AppFixtures extends Fixture
         $manager->persist($client);
 
         $catalog = [
-            ['Blackbelt', '29.90', true, 'images/blackbelt.svg'],
-            ['BlueBelt', '29.90', false, 'images/bluebelt.svg'],
-            ['Street', '34.50', false, 'images/street.svg'],
-            ['Pokeball', '45.00', true, 'images/pokeball.svg'],
-            ['PinkLady', '29.90', false, 'images/pinklady.svg'],
-            ['Snow', '32.00', false, 'images/snow.svg'],
-            ['Greyback', '28.50', false, 'images/greyback.svg'],
-            ['BlueCloud', '45.00', false, 'images/bluecloud.svg'],
-            ['BornInUsa', '59.90', true, 'images/borninusa.svg'],
-            ['GreenSchool', '42.20', false, 'images/greenschool.svg'],
+            ['Blackbelt', '29.90', true, 'images/1.jpeg'],
+            ['BlueBelt', '29.90', false, 'images/2.jpeg'],
+            ['Street', '34.50', false, 'images/3.jpeg'],
+            ['Pokeball', '45.00', true, 'images/4.jpeg'],
+            ['PinkLady', '29.90', false, 'images/5.jpeg'],
+            ['Snow', '32.00', false, 'images/6.jpeg'],
+            ['Greyback', '28.50', false, 'images/7.jpeg'],
+            ['BlueCloud', '45.00', false, 'images/8.jpeg'],
+            ['BornInUsa', '59.90', true, 'images/9.jpeg'],
+            ['GreenSchool', '42.20', false, 'images/10.jpeg'],
         ];
 
         foreach ($catalog as [$name, $price, $featured, $image]) {

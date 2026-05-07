@@ -39,7 +39,22 @@
             justify-content: space-between;
             gap: 18px;
         }
-        .brand { font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+        .brand-logo {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            object-fit: contain;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 4px;
+        }
         .menu { display: flex; flex-wrap: wrap; gap: 16px; }
         .menu a.active { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
         main {
@@ -60,7 +75,13 @@
         .grid { display: grid; gap: 18px; }
         .product-grid { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
         .product-grid article, .mini-card { overflow: hidden; }
-        .product-grid img, .product-visual img { width: 100%; display: block; object-fit: cover; }
+        .product-grid img, .product-visual img {
+            width: 100%;
+            display: block;
+            object-fit: cover;
+            background: #f7f1e8;
+        }
+        .product-grid img { aspect-ratio: 1 / 1; }
         .product-grid .body, .card .body, .panel .body { padding: 18px; }
         .actions { display: flex; gap: 10px; flex-wrap: wrap; }
         .button {
@@ -106,7 +127,10 @@
 <div class="shell">
     <header>
         <div class="nav">
-            <div class="brand">Stubborn</div>
+            <a class="brand" href="{{ path('app_home') }}">
+                <img class="brand-logo" src="{{ asset('Logo.png') }}" alt="Logo Stubborn">
+                <span>Stubborn</span>
+            </a>
             {% set route = app.request ? app.request.attributes.get('_route') : '' %}
             <nav class="menu">
                 <a href="{{ path('app_home') }}" class="{{ route == 'app_home' ? 'active' : '' }}">Accueil</a>
